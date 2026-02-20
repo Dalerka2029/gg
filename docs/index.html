@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity Falls Live</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ТВОЙ СТИЛЬ ХАМЕЛЕОНА БЕЗ ИЗМЕНЕНИЙ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .background img {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: 1.5s ease-in-out;
+            z-index: -1;
+            filter: brightness(0.4);
+        }
+
+        .background img.active {
+            opacity: 1;
+        }
+
+        .glass-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid cyan;
+            box-shadow: 0 0 20px cyan, 0 0 40px rgba(255, 0, 255, 0.4);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 60px; /* Немного уменьшил, чтобы влезло название */
+            margin-bottom: 30px;
+            animation: glow 2s infinite alternate;
+            text-transform: uppercase;
+        }
+
+        @keyframes glow {
+            from { color: cyan; text-shadow: 0 0 10px cyan, 0 0 20px cyan; }
+            to { color: magenta; text-shadow: 0 0 20px magenta, 0 0 40px magenta; }
+        }
+
+        .panels {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            width: 320px;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            transition: 0.4s;
+            text-align: left; /* Текст сценария лучше читается слева */
+        }
+
+        .panel:hover {
+            transform: scale(1.03);
+            border-color: magenta;
+            box-shadow: 0 0 20px magenta;
+        }
+
+        .panel h2 { 
+            margin-bottom: 10px; 
+            font-size: 1rem; 
+            color: cyan; 
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            padding-bottom: 5px;
+        }
+        
+        .panel p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #e0e0e0;
+        }
+
+        .scene-label {
+            color: magenta;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background">
+        <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=1500" class="active">
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1500">
+        <img src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1500">
+    </div>
+
+    <div class="glass-container">
+        <h1 class="logo">Gravity Falls</h1>
+
+        <div class="panels">
+            <div class="panel">
+                <h2>Episode 2</h2>
+                <span class="scene-label">[The Mystery Shack Kitchen]</span>
+                <p><strong>Stan:</strong> Kids! I’ve got a surprise for you!<br>
+                <strong>Mabel:</strong> Is it a giant hamster ball?<br>
+                <strong>Dipper:</strong> Is it a way to get out of work?<br>
+                <strong>Stan:</strong> Better! We’re going fishing! On the lake! Family bonding!<br>
+                <strong>Dipper:</strong> Stan, we have things to do.<br>
+                <strong>Stan:</strong> No, no, no! You’re coming. I bought a boat. Well, I "found" a boat.</p>
+            </div>
+
+            <div class="panel">
+                <h2>The Legend</h2>
+                <span class="scene-label">[At the Lake]</span>
+                <p><strong>McGucket:</strong> I saw it! I saw the Gobblewonker! It’s a monster!<br>
+                <strong>Stan:</strong> Overactive imagination, folks!<br>
+                <strong>Dipper:</strong> Mabel, if we find that monster, we can win the prize money!<br>
+                <strong>Mabel:</strong> And I can buy that giant hamster ball!<br>
+                <strong>Dipper:</strong> Soos! Do you have your boat?<br>
+                <strong>Soos:</strong> You know it, dawg. The S.S. Cool Dude is ready.</p>
+            </div>
+
+            <div class="panel">
+                <h2>The Search</h2>
+                <span class="scene-label">[On the Lake]</span>
+                <p><strong>Dipper:</strong> Okay, everyone, stay alert. The Gobblewonker could be anywhere.<br>
+                <strong>Mabel:</strong> Look, Dipper! I’m a bird-master!<br>
+                <strong>Dipper:</strong> Mabel, focus! We need that photo.<br>
+                <strong>Soos:</strong> Hey, dudes, is that a giant tail over there?<br>
+                <strong>Dipper:</strong> This is it! Everyone, cameras ready! 1... 2... 3!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const images = document.querySelectorAll(".background img");
+            let currentIndex = 0;
+
+            setInterval(() => {
+                images[currentIndex].classList.remove("active");
+                currentIndex = (currentIndex + 1) % images.length;
+                images[currentIndex].classList.add("active");
+            }, 4000);
+        });
+    </script>
+
+</body>
+</html>
